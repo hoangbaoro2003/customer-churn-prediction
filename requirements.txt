@@ -1,0 +1,40 @@
+# Customer Churn Prediction & AI-Powered Retention Strategy
+# Model-artifact versions recorded in models/run_manifest.json (Python 3.12.3).
+# Pin these libraries so the checked-in model and training environment stay compatible.
+# Streamlit 1.67+ is needed for width="stretch" and chart/dataframe alt text.
+
+# Core
+numpy==2.4.4
+pandas==3.0.2
+scipy
+scikit-learn==1.8.0
+imbalanced-learn==0.14.2  # SMOTENC experiment in src/smote_comparison.py
+pyyaml
+
+# Models
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+
+# SQL layer (notebook 06, tests)
+duckdb
+
+# Validation & testing
+pandera              # `import pandera.pandas`
+pytest
+
+# Explainability, plots, dashboard
+shap
+matplotlib
+seaborn
+plotly
+streamlit>=1.67,<2    # `width="stretch"` and alt text APIs
+joblib
+
+# Notebooks
+jupyter
+nbconvert
+ipykernel
+
+# Optional: LLM-written playbook (notebook 05). Without ANTHROPIC_API_KEY the rule-based playbook is used.
+anthropic

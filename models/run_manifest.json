@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-11-05T02:47:07+00:00",
+  "raw_data_sha256_16": "3d5ff4b5bb1acd56",
+  "n_rows": 20000,
+  "champion": "Logistic Regression",
+  "engineered_groups": [
+    "lifecycle"
+  ],
+  "config": {
+    "data": {
+      "target": "Churn",
+      "id_col": "customerID",
+      "test_size": 0.2,
+      "random_state": 42
+    },
+    "model": {
+      "n_splits": 5,
+      "engineered_groups": [
+        "lifecycle"
+      ],
+      "risk_tier_edges": [
+        0.3,
+        0.45
+      ],
+      "balance_class_weights": false,
+      "champion_tolerance": 0.002,
+      "params": {
+        "logistic_regression": {
+          "C": 0.5,
+          "max_iter": 2000
+        },
+        "xgboost": {
+          "n_estimators": 300,
+          "learning_rate": 0.03,
+          "max_depth": 3,
+          "min_child_weight": 20,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 10.0
+        },
+        "lightgbm": {
+          "n_estimators": 300,
+          "learning_rate": 0.03,
+          "num_leaves": 8,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 10.0,
+          "cat_smooth": 20,
+          "min_data_per_group": 100
+        },
+        "catboost": {
+          "iterations": 400,
+          "learning_rate": 0.05,
+          "depth": 4,
+          "l2_leaf_reg": 10
+        }
+      }
+    },
+    "validation": {
+      "tenure_range": [
+        0,
+        72
+      ],
+      "monthly_charges_max": 200.0,
+      "max_missing_total_charges_pct": 1.0
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  }
+}

@@ -1,0 +1,58 @@
+# ============================================================
+# Customer Churn Prediction - Central Configuration
+# Single source of truth: notebooks, src/, tests and the dashboard all read from here.
+# Relative paths are resolved against the project root; absolute paths are used as-is.
+# ============================================================
+
+paths:
+  raw_data: "data/raw/Telco_Customer_Churn_Synthetic_20k.csv"
+  processed_dir: "data/processed"
+  models_dir: "models"
+  reports_dir: "reports"
+  figures_dir: "figures"
+  logs_dir: "logs"
+
+data:
+  target: "Churn"
+  id_col: "customerID"
+  test_size: 0.2
+  random_state: 42
+
+validation:                                  # hard limits enforced by the pandera schema (src/data_preprocessing.py)
+  tenure_range: [0, 72]
+  monthly_charges_max: 200.0
+  max_missing_total_charges_pct: 1.0         # fail the pipeline if more than 1% of TotalCharges is missing (observed: 0.175%)
+
+model:
+  n_splits: 5
+  engineered_groups: ["lifecycle"]           # kept after the paired ablation in notebook 03 (see README)
+  risk_tier_edges: [0.30, 0.45]              # Low <= 0.30 < Medium <= 0.45 < High
+  balance_class_weights: false               # unweighted is far better calibrated on this data (notebook 03)
+  champion_tolerance: 0.002                  # CV-AUC gap under which the simpler model wins
+  params:                                    # hyper-parameters per model: edit here, then `make train` (evidence: notebook 04 sections 8-9)
+    logistic_regression: {C: 0.5, max_iter: 2000}
+    xgboost:   {n_estimators: 300, learning_rate: 0.03, max_depth: 3, min_child_weight: 20, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 10.0}
+    lightgbm:  {n_estimators: 300, learning_rate: 0.03, num_leaves: 8, min_child_samples: 50, subsample: 0.8, subsample_freq: 1,
+                colsample_bytree: 0.8, reg_lambda: 10.0, cat_smooth: 20, min_data_per_group: 100}
+    catboost:  {iterations: 400, learning_rate: 0.05, depth: 4, l2_leaf_reg: 10}
+
+preprocessing:                               # steps applied to models that need scaled numeric input (src/preprocessing.py)
+  impute: true                               # median / mode learned on the training part of each CV fold
+  clip_outliers: []                          # e.g. ["MonthlyCharges"] to enable IQR clipping. OFF: measured harmful here (notebook 03 section 4)
+  iqr_k: 1.5
+  scale: true
+
+segments:
+  risk_cut: 0.40                             # P(churn) >= risk_cut  ->  "High-Risk" in the value x risk quadrants
+
+retention:                                   # ILLUSTRATIVE economics - replace with the operator's real numbers
+  contact_cost: 8.0                          # $ per customer contacted
+  save_rate: 0.20                            # share of would-be churners kept by the offer (measure with an A/B test!)
+  discount_pct: 0.15
+  nonchurner_take_rate: 0.40                 # loyal customers who also take the discount ("leakage")
+  horizon_months: 12
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  datefmt: "%Y-%m-%d %H:%M:%S"

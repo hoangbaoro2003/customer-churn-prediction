@@ -1,0 +1,76 @@
+{
+  "rows": 20000,
+  "columns": 21,
+  "total_charges_missing": 35,
+  "total_charges_missing_with_tenure0": 2,
+  "tenure_zero_rows": 490,
+  "monthly_charges_at_cap": 7925,
+  "monthly_charges_cap_value": 118.75,
+  "churn_rate": 0.3369,
+  "scorecard": [
+    {
+      "dimension": "Completeness",
+      "check": "Missing TotalCharges (%)",
+      "value": 0.175,
+      "expectation": "<= 1.0%",
+      "status": "WARN",
+      "note": "imputed from max(tenure,1) x MonthlyCharges"
+    },
+    {
+      "dimension": "Completeness",
+      "check": "Missing cells in all other columns",
+      "value": 0,
+      "expectation": "0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "dimension": "Uniqueness",
+      "check": "Duplicate customerID",
+      "value": 0,
+      "expectation": "0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "dimension": "Uniqueness",
+      "check": "Duplicate records (ignoring ID)",
+      "value": 0,
+      "expectation": "0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "dimension": "Validity + Consistency",
+      "check": "Rows breaking any schema rule (domains, ranges, cross-column)",
+      "value": 0,
+      "expectation": "0",
+      "status": "PASS",
+      "note": "pandera schema: closed domains, tenure/charge ranges, phone/internet rules in both directions"
+    },
+    {
+      "dimension": "Accuracy (plausibility)",
+      "check": "TotalCharges vs max(tenure,1) x MonthlyCharges outside +/-10%",
+      "value": 0,
+      "expectation": "0",
+      "status": "PASS",
+      "note": "observed ratio range 0.93-1.07"
+    },
+    {
+      "dimension": "Accuracy (plausibility)",
+      "check": "Share of MonthlyCharges exactly at the maximum (118.75)",
+      "value": 39.6,
+      "expectation": "< 5%",
+      "status": "WARN",
+      "note": "values piled at the maximum indicate clipping/censoring -> price effects cannot be estimated"
+    },
+    {
+      "dimension": "Timeliness",
+      "check": "Snapshot date / event timestamps available",
+      "value": "none",
+      "expectation": "a refresh date or event time",
+      "status": "N/A",
+      "note": "single snapshot: cannot check freshness or build time-aware (as-of) features"
+    }
+  ]
+}

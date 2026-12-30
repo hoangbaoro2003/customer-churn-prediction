@@ -1,0 +1,39 @@
+{
+  "engineered_groups_tested": [
+    "avg_charge",
+    "service_counts",
+    "billing_flags",
+    "lifecycle",
+    "interactions"
+  ],
+  "engineered_groups_kept": [
+    "lifecycle"
+  ],
+  "numeric_columns": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "is_new_customer"
+  ],
+  "categorical_columns": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "tenure_group"
+  ],
+  "imbalance_decision": "no class_weight / SMOTE; operating point chosen by cost model",
+  "ablation_auc_noise_sd_across_folds": 0.006909346100568385
+}

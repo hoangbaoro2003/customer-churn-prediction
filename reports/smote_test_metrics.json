@@ -1,0 +1,91 @@
+{
+  "experiment": "SMOTENC leakage-safe comparison",
+  "dataset": "data/raw/Telco_Customer_Churn_Synthetic_20k.csv",
+  "rows": 20000,
+  "train_rows": 16000,
+  "test_rows": 4000,
+  "positive_rate_train": 0.336875,
+  "positive_rate_test": 0.337,
+  "sampler": "SMOTENC inside each training fold; categorical values preserved",
+  "selection_rule": "highest mean stratified CV ROC-AUC; project simplicity tie-break",
+  "threshold_rule": "max F1 using selected model training OOF probabilities",
+  "champion": "Logistic Regression",
+  "threshold": 0.3499999999999999,
+  "test_metrics": {
+    "roc_auc": 0.6575024839883453,
+    "pr_auc": 0.46600449920583426,
+    "brier": 0.2284068930746885,
+    "log_loss": 0.6476775293498152,
+    "brier_skill": -0.022270379108935145,
+    "ece": 0.12823769733877433,
+    "precision": 0.4012190749372535,
+    "recall": 0.8301186943620178,
+    "f1": 0.5409717186366932,
+    "threshold": 0.3499999999999999,
+    "precision_top20": 0.49875,
+    "recall_top20": 0.2959940652818991,
+    "lift_top20": 1.4799703264094954,
+    "accuracy": 0.52525
+  },
+  "test_confusion_matrix": {
+    "tn": 982,
+    "fp": 1670,
+    "fn": 229,
+    "tp": 1119
+  },
+  "test_scored_once": true,
+  "artifacts": {
+    "cv": "reports\\smote_cv_comparison.csv",
+    "oof_predictions": "data/processed/smote_oof_predictions.csv",
+    "test_predictions": "data/processed/smote_test_predictions.csv",
+    "model": "models\\smote_churn_model.joblib"
+  },
+  "random_state": 42,
+  "cv_folds": 5,
+  "test_size": 0.2,
+  "smotenc_params": {
+    "sampling_strategy": "auto",
+    "k_neighbors": 5,
+    "seed_per_fold": "random_state + fold number"
+  },
+  "model_params": {
+    "logistic_regression": {
+      "C": 0.5,
+      "max_iter": 2000
+    },
+    "xgboost": {
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "min_child_weight": 20,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 10.0
+    },
+    "lightgbm": {
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "num_leaves": 8,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 10.0,
+      "cat_smooth": 20,
+      "min_data_per_group": 100
+    },
+    "catboost": {
+      "iterations": 400,
+      "learning_rate": 0.05,
+      "depth": 4,
+      "l2_leaf_reg": 10
+    }
+  },
+  "versions": {
+    "scikit-learn": "1.8.0",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  }
+}

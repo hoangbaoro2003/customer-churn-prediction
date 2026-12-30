@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+# Secrets & local state
+.env
+logs/
+catboost_info/
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+# NOTE: data/processed, models, figures and reports are committed on purpose so the dashboard runs straight after clone.
+private_notes/

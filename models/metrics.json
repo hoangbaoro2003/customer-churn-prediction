@@ -1,0 +1,52 @@
+{
+  "champion": "Logistic Regression",
+  "groups": [
+    "lifecycle"
+  ],
+  "f1_threshold": 0.245,
+  "risk_tier_edges": [
+    0.3,
+    0.45
+  ],
+  "test_metrics": {
+    "roc_auc": 0.6616281984147231,
+    "pr_auc": 0.47328418170723613,
+    "brier": 0.20780168889115674,
+    "log_loss": 0.6018891552239829,
+    "brier_skill": 0.06995139935301398,
+    "ece": 0.014978502687484841,
+    "precision": 0.39957642075538297,
+    "recall": 0.8397626112759644,
+    "f1": 0.5414972494618512,
+    "threshold": 0.245,
+    "precision_top20": 0.51125,
+    "recall_top20": 0.3034124629080119,
+    "lift_top20": 1.5170623145400592
+  },
+  "cv": {
+    "Logistic Regression": {
+      "cv_auc_mean": 0.66599,
+      "cv_auc_std": 0.00568,
+      "pr_auc": 0.48467,
+      "brier": 0.20646
+    },
+    "XGBoost": {
+      "cv_auc_mean": 0.66399,
+      "cv_auc_std": 0.00529,
+      "pr_auc": 0.48054,
+      "brier": 0.2068
+    },
+    "LightGBM": {
+      "cv_auc_mean": 0.6626,
+      "cv_auc_std": 0.00539,
+      "pr_auc": 0.47977,
+      "brier": 0.20706
+    },
+    "CatBoost": {
+      "cv_auc_mean": 0.66468,
+      "cv_auc_std": 0.00488,
+      "pr_auc": 0.48324,
+      "brier": 0.20655
+    }
+  }
+}
